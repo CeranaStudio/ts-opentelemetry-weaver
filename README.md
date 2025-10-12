@@ -8,7 +8,7 @@
 
 An automatic instrumentation tool, complimentary to [OpenTelemetry](https://opentelemetry.io/) to enable tracing in your business logic without messing up your codebase.
 
-![test](./docs/ts-otel.PNG)
+![test](./docs/os2.jpg)
 
 
 ## Specification
