@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# @waitingliou/ts-otel-weaver 發布準備腳本
+# @waitingliou/tsc-otel-instrumentation 發布準備腳本
 # 使用方式: ./scripts/prepare-release.sh
 
 set -e
@@ -12,7 +12,7 @@ YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
-echo -e "${BLUE}🚀 @waitingliou/ts-otel-weaver 發布準備${NC}"
+echo -e "${BLUE}🚀 @waitingliou/tsc-otel-instrumentation 發布準備${NC}"
 echo "========================================"
 
 # 1. 檢查 Git 狀態
@@ -111,7 +111,7 @@ echo "User: $NPM_USER"
 echo ""
 echo "準備發布到:"
 echo "- GitHub: https://github.com/Lu-weiting/ts-opentelemetry-weaver"
-echo "- npm: https://www.npmjs.com/package/@waitingliou/ts-otel-weaver"
+echo "- npm: https://www.npmjs.com/package/@waitingliou/tsc-otel-instrumentation"
 echo ""
 
 # 12. 生成發布命令

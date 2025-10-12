@@ -1,5 +1,5 @@
 /**
- * @waitingliou/ts-otel-weaver
+ * @waitingliou/tsc-otel-instrumentation
  * 
  * Zero-touch business-logic tracing for TypeScript via compile-time AST weaving.
  * Automatic OpenTelemetry instrumentation through TypeScript transformer.

@@ -71,7 +71,7 @@ export const DEFAULT_CONFIG: TracingConfig = {
   include: ['**/*service.ts', '**/*repository.ts', '**/*manager.ts'],
   exclude: ['**/*.test.ts', '**/*.spec.ts', '**/node_modules/**'],
   instrumentPrivateMethods: true,
-  spanNamePrefix: 'ts-otel-weaver',
+  spanNamePrefix: 'tsc-otel-instrumentation',
   autoInjectTracer: true,
   excludeMethods: [
     'constructor',

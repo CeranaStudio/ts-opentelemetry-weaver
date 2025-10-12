@@ -35,7 +35,7 @@ If applicable, show how this feature might be configured:
   "compilerOptions": {
     "plugins": [
       {
-        "transform": "@waitingliou/ts-otel-weaver/transformer",
+        "transform": "@waitingliou/tsc-otel-instrumentation/transformer",
         "newFeature": true,
         "newFeatureOptions": {
           // Your proposed configuration
@@ -110,3 +110,10 @@ What would make this feature complete?
 ### 🌟 Additional Context
 
 Add any other context, screenshots, or examples about the feature request here.
+
+
+
+
+
+
+

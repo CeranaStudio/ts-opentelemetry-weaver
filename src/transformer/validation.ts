@@ -86,25 +86,25 @@ export class TransformLogger {
 
   error(...args: any[]): void {
     if (this.shouldLog('error')) {
-      console.error('[ts-otel-weaver:error]', ...args);
+      console.error('[tsc-otel-instrumentation:error]', ...args);
     }
   }
 
   warn(...args: any[]): void {
     if (this.shouldLog('warn')) {
-      console.warn('[ts-otel-weaver:warn]', ...args);
+      console.warn('[tsc-otel-instrumentation:warn]', ...args);
     }
   }
 
   info(...args: any[]): void {
     if (this.shouldLog('info')) {
-      console.info('[ts-otel-weaver:info]', ...args);
+      console.info('[tsc-otel-instrumentation:info]', ...args);
     }
   }
 
   debug(...args: any[]): void {
     if (this.shouldLog('debug')) {
-      console.debug('[ts-otel-weaver:debug]', ...args);
+      console.debug('[tsc-otel-instrumentation:debug]', ...args);
     }
   }
 

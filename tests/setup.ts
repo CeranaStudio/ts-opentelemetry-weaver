@@ -1,5 +1,5 @@
 /**
- * Jest setup file for ts-otel-weaver tests
+ * Jest setup file for tsc-otel-instrumentation tests
  */
 
 // Set up test environment

@@ -1,4 +1,4 @@
-# @waitingliou/ts-otel-weaver
+# @waitingliou/tsc-otel-instrumentation
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue.svg)](https://www.typescriptlang.org/)
 [![Build Status](https://github.com/Lu-weiting/ts-opentelemetry-weaver/actions/workflows/ci.yml/badge.svg)](https://github.com/Lu-weiting/ts-opentelemetry-weaver/actions/workflows/ci.yml)
@@ -8,26 +8,24 @@
 
 An automatic instrumentation tool, complimentary to [OpenTelemetry](https://opentelemetry.io/) to enable tracing in your business logic without messing up your codebase.
 
+![test](./docs/ts-otel.PNG)
+
 
 ## Specification
-A TypeScript transformer that automatically instruments your business logic methods (class-level) with OpenTelemetry spans at compile time through AST weaving, achieving true "application-level transparency" as described in Google's Dapper paper.
+A TypeScript transformer that automatically instruments your business logic (class-level function calls) with OpenTelemetry spans at compile time through AST weaving, achieving true "application-level transparency" as described in Google's Dapper paper.
 - **Zero-touch**: No code changes required in your business logic
-- **Deep Tracing**: Automatically traces all method calls, including private methods
+- **Deep Tracing**: Automatically traces all function calls, including private methods
 - **Minimal Runtime Overhead**: Instead of runtime monkey-patch → compile-time patching
 
 ### **Design Philosophy**
 This transformer uses a **strategically designed AST visitor** that specifically targets **class-level method declarations** to achieve optimal performance and precision in business logic tracing.
 
-**Design Principles:**
+**Principles:**
 - **Precision over Volume**: Focuses on **business logic methods** in classes where most application logic resides
-- **Performance Optimization**: Avoids instrumenting every function to prevent **span explosion** and performance degradation
+- **Performance Optimization**: Avoids instrumenting every methods to prevent **span explosion** and performance degradation
 - **Strategic Targeting**: Selectively instruments `ts.isMethodDeclaration` nodes which typically contain core business operations
 - **Noise Reduction**: Excludes utility functions, helpers, and nested functions that would create excessive telemetry noise
 
-**Benefits:**
-- **Low Overhead**: Minimal performance impact by avoiding over-instrumentation
-- **Scalable Monitoring**: Maintains manageable trace volumes even in large applications
-- **Clear Insights**: Provides actionable observability into your application's business logic flow
 
 This **intentional scope limitation** ensures you get **high-value tracing data** without overwhelming your observability infrastructure or impacting application performance.
 
@@ -37,7 +35,7 @@ This **intentional scope limitation** ensures you get **high-value tracing data*
 
 ```bash
 # Install as development dependency (compile-time only)
-npm install @waitingliou/ts-otel-weaver --save-dev
+npm install @waitingliou/tsc-otel-instrumentation --save-dev
 ```
 
 > [!IMPORTANT]
@@ -54,7 +52,7 @@ Add the transformer to your project's `tsconfig.json`:
   "compilerOptions": {
     "plugins": [
       {
-        "transform": "@waitingliou/ts-otel-weaver/transformer",
+        "transform": "@waitingliou/tsc-otel-instrumentation/transformer",
         "include": [
           "**/*Service.ts",
           "**/*Repository.ts"
@@ -94,7 +92,7 @@ I recommend adding a postinstall step to your npm scripts to ensure teammates au
 
 ### 3. Add OpenTelemetry Dependencies
 
-Install OpenTelemetry API as a production dependency (required at runtime):
+Install OpenTelemetry API as a production dependency (required at runtime) in your project:
 
 ```bash
 # Runtime dependency for generated instrumentation code
@@ -112,7 +110,7 @@ npm install @opentelemetry/api
   "compilerOptions": {
     "plugins": [
       {
-        "transform": "@waitingliou/ts-otel-weaver/transformer",
+        "transform": "@waitingliou/tsc-otel-instrumentation/transformer",
         "include": [
           "**/*Service.ts",
           "**/*Repository.ts",
@@ -199,7 +197,7 @@ myapp.UserService.getUser
 └── myapp.NotificationService.sendWelcome
 ```
 
-### Examples
+### Project Examples
 | Name | Description |
 |--------|------|
 | [Honojs](python/instrumentation/openinference-instrumentation-agno/examples/) | not done yet |
@@ -216,8 +214,65 @@ npm run build
 head -5 dist/your-service.js
 # should see：
 # import { trace, SpanStatusCode, SpanKind } from "@opentelemetry/api";
-# const tracer = trace.getTracer("@waitingliou/ts-otel-weaver");
+# const tracer = trace.getTracer("@waitingliou/tsc-otel-instrumentation");
 ```
+
+## Compile-Time Performance Impact
+
+As a compile-time transformer, this package adds instrumentation during the TypeScript compilation phase. Below is a performance benchmark measured on a production-scale codebase to help you understand the expected overhead.
+
+![mem](./docs/memory_simple_comparison.png)
+### Benchmark Environment
+
+**Test Subject:**
+- **Project**: Core package of [app.pathors.com](https://app.pathors.com)
+- **Nature**: Production-grade enterprise application
+- **Purpose**: Real-world performance evaluation on actual production codebase
+
+**Codebase Scale:**
+- **Files**: 1,652
+- **Lines of Library**: 10,247
+- **Lines of Definitions**: 274,130
+- **Lines of TypeScript**: 9,971
+
+**Test Environment:**
+- **OS**: macOS 14.2 (Darwin 23.2.0)
+- **CPU**: Apple Silicon (M-3)
+- **Memory**: 16GB
+- **Node.js**: v20.x
+- **TypeScript**: v5.x
+- **ts-patch**: v3.x
+
+**Measurement Method:**
+- **Tool**: `/usr/bin/time -l` (memory & time) + `tsc --extendedDiagnostics` (compilation phases)
+- **Runs**: 10 iterations, averaged for statistical reliability
+- **Variants**: Without transformer (Baseline) vs. With transformer (Instrumented)
+
+### Performance Results
+
+**Results (mean of 10 runs)**
+
+| Metric | Baseline | With Instrumentation | Overhead |
+|--------|----------|----------------------|----------|
+| **Real Time** | 3.783s | 4.449s | +17.6% |
+| **Total Compile Time** | 3.173s | 3.571s | +12.6% |
+| **Max RSS** | 469.22 MB | 488.35 MB | +4.1% |
+| **TSC Memory** | 351.22 MB | 387.31 MB | +10.3% |
+| **Parse Time** | 1.342s | 1.455s | +8.4% |
+| **Bind Time** | 0.416s | 0.410s | −1.4% |
+| **Check Time** | 1.080s | 1.207s | +11.8% |
+| **Emit Time** | 0.337s | 0.499s | +48.1% |
+
+### Analysis
+
+**Key Observations:**
+- **Overall Impact**: +17.6% increase in real compile time, +12.6% in total compilation time
+- **Memory Overhead**: Modest increase of ~4-10% in memory consumption
+- **Emit Phase**: The most significant impact (+48.1%) occurs during code emission, which is expected as the transformer injects tracing code into method bodies
+- **Type Checking**: Minor impact (+11.8%) on type checking phase
+- **Parse/Bind**: Minimal impact on parsing (+8.4%) and binding phases
+
+> **Trade-off Note**: This is a one-time compile-time cost that enables zero-runtime overhead tracing. Unlike runtime instrumentation libraries, there's no performance penalty during application execution.
 
 ## 📋 Requirements
 

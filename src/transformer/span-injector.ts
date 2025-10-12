@@ -1,8 +1,8 @@
 import * as ts from 'typescript';
 import { TransformContext } from './types.js';
 // Package information - these values are updated during build process
-const PACKAGE_VERSION = '1.1.7';
-const PACKAGE_NAME = '@waitingliou/ts-otel-weaver';
+const PACKAGE_VERSION = '1.0.0';
+const PACKAGE_NAME = '@waitingliou/tsc-otel-instrumentation';
 
 /**
  * Injects span wrapper around method body

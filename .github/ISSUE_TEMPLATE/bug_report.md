@@ -14,14 +14,14 @@ A clear and concise description of what the bug is.
 
 Steps to reproduce the behavior:
 
-1. Install package: `npm install @waitingliou/ts-otel-weaver`
+1. Install package: `npm install @waitingliou/tsc-otel-instrumentation`
 2. Configure in `tsconfig.json`:
    ```json
    {
      "compilerOptions": {
        "plugins": [
          {
-           "transform": "@waitingliou/ts-otel-weaver/transformer",
+           "transform": "@waitingliou/tsc-otel-instrumentation/transformer",
            "include": ["**/*Service.ts"]
          }
        ]
@@ -56,7 +56,7 @@ Please share your `tsconfig.json` transformer configuration:
   "compilerOptions": {
     "plugins": [
       {
-        "transform": "@waitingliou/ts-otel-weaver/transformer",
+        "transform": "@waitingliou/tsc-otel-instrumentation/transformer",
         // Your configuration here
       }
     ]
@@ -89,5 +89,5 @@ export class UserService {
 If you have debug logs enabled (`"debug": true`), please share relevant output:
 
 ```
-[ts-otel-weaver:debug] ...
+[tsc-otel-instrumentation:debug] ...
 ```

@@ -6,7 +6,7 @@ Brief description of the changes in this pull request.
 
 ### 🔗 Related Issue
 
-Fixes #(issue number)
+- Fixed #(issue number)
 
 ### 🧪 Type of Change
 
@@ -117,3 +117,5 @@ Any additional information, concerns, or questions about this PR.
 - Any specific areas you'd like feedback on?
 - Any concerns about the implementation?
 - Performance considerations?
+
+

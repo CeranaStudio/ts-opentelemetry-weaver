@@ -71,7 +71,7 @@ class TestService {
     
     // Should wrap the method with span
     expect(result).toContain('tracer.startActiveSpan');
-    expect(result).toContain('ts-otel-weaver.TestService.getData');
+    expect(result).toContain('tsc-otel-instrumentation.TestService.getData');
   });
 
   it('should respect instrumentPrivateMethods setting', () => {
@@ -175,7 +175,7 @@ class TestService {
     const result = compileSource(sourceCode, context);
     
     // getData should be instrumented
-    expect(result).toContain('ts-otel-weaver.TestService.getData');
+    expect(result).toContain('tsc-otel-instrumentation.TestService.getData');
     
     // toString should not be instrumented (should appear only once in span name)
     const toStringMatches = (result.match(/toString/g) || []).length;
@@ -206,8 +206,8 @@ class OrderService {
     const result = compileSource(sourceCode, context);
     
     // Both classes should be instrumented
-    expect(result).toContain('ts-otel-weaver.UserService.getUser');
-    expect(result).toContain('ts-otel-weaver.OrderService.getOrder');
+    expect(result).toContain('tsc-otel-instrumentation.UserService.getUser');
+    expect(result).toContain('tsc-otel-instrumentation.OrderService.getOrder');
   });
 
   it('should add custom attributes from config', () => {

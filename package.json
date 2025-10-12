@@ -1,6 +1,6 @@
 {
-    "name": "@waitingliou/ts-otel-weaver",
-    "version": "1.1.7",
+    "name": "@waitingliou/tsc-otel-instrumentation",
+    "version": "1.0.0",
     "description": "Zero-touch business-logic tracing and OpenTelemetry automatic instrumentation for TypeScript via compile-time AST weaving",
     "type": "module",
     "main": "dist/index.js",
@@ -52,7 +52,7 @@
         "test:coverage": "jest --coverage",
         "prepare": "npm run build",
         "prepublishOnly": "npm test && npm run build",
-        "postpublish": "echo 'Successfully published @waitingliou/ts-otel-weaver to npm!'",
+        "postpublish": "echo 'Successfully published @waitingliou/tsc-otel-instrumentation to npm!'",
         "release:prepare": "./scripts/prepare-release.sh",
         "release:patch": "npm version patch && git push origin main --tags && npm publish --access public",
         "release:minor": "npm version minor && git push origin main --tags && npm publish --access public",
