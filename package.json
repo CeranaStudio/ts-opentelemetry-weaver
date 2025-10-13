@@ -23,11 +23,11 @@
     "license": "Apache-2.0",
     "repository": {
         "type": "git",
-        "url": "https://github.com/Lu-weiting/ts-opentelemetry-weaver.git"
+        "url": "https://github.com/CeranaStudio/tsc-opentelemetry-instrumentation.git"
     },
-    "homepage": "https://github.com/Lu-weiting/ts-opentelemetry-weaver#readme",
+    "homepage": "https://github.com/CeranaStudio/tsc-opentelemetry-instrumentation#readme",
     "bugs": {
-        "url": "https://github.com/Lu-weiting/ts-opentelemetry-weaver/issues"
+        "url": "https://github.com/CeranaStudio/tsc-opentelemetry-instrumentation/issues"
     },
     "exports": {
         ".": {

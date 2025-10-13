@@ -110,7 +110,7 @@ echo "Branch: $CURRENT_BRANCH"
 echo "User: $NPM_USER"
 echo ""
 echo "準備發布到:"
-echo "- GitHub: https://github.com/Lu-weiting/ts-opentelemetry-weaver"
+echo "- GitHub: https://github.com/CeranaStudio/tsc-opentelemetry-instrumentation"
 echo "- npm: https://www.npmjs.com/package/@waitingliou/tsc-otel-instrumentation"
 echo ""
 

@@ -1,15 +1,14 @@
 # @waitingliou/tsc-otel-instrumentation
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue.svg)](https://www.typescriptlang.org/)
-[![Build Status](https://github.com/Lu-weiting/ts-opentelemetry-weaver/actions/workflows/ci.yml/badge.svg)](https://github.com/Lu-weiting/ts-opentelemetry-weaver/actions/workflows/ci.yml)
+[![Build Status](https://github.com/CeranaStudio/tsc-opentelemetry-instrumentation/actions/workflows/ci.yml/badge.svg)](https://github.com/CeranaStudio/tsc-opentelemetry-instrumentation/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-Compatible-brightgreen.svg)](https://opentelemetry.io/)
 [![npm version](https://badge.fury.io/js/%40waitingliou%2Fts-otel-weaver.svg)](https://www.npmjs.com/package/@waitingliou/ts-otel-weaver)
 
 An automatic instrumentation tool, complimentary to [OpenTelemetry](https://opentelemetry.io/) to enable tracing in your business logic without messing up your codebase.
 
-![test](./docs/os2.jpg)
-
+![test](./docs/head.png)
 
 ## Specification
 A TypeScript transformer that automatically instruments your business logic (class-level function calls) with OpenTelemetry spans at compile time through AST weaving, achieving true "application-level transparency" as described in Google's Dapper paper.
@@ -17,7 +16,7 @@ A TypeScript transformer that automatically instruments your business logic (cla
 - **Deep Tracing**: Automatically traces all function calls, including private methods
 - **Minimal Runtime Overhead**: Instead of runtime monkey-patch → compile-time patching
 
-### **Design Philosophy**
+**Design Philosophy**
 This transformer uses a **strategically designed AST visitor** that specifically targets **class-level method declarations** to achieve optimal performance and precision in business logic tracing.
 
 **Principles:**
@@ -200,7 +199,8 @@ myapp.UserService.getUser
 ### Project Examples
 | Name | Description |
 |--------|------|
-| [Honojs](python/instrumentation/openinference-instrumentation-agno/examples/) | not done yet |
+| [Node.js & Express.js](https://github.com/Lu-weiting/tsc-otel-instrumentation-examples/tree/main/express-nodejs-example) | A comprehensive example showcasing how to integrate Express.js + Nodejs runtime projects with **@waitingliou/tsc-otel-instrumentation**, and demo a real-world tracing sceanario with [Grafana Cloud](https://grafana.com/products/cloud/).|
+| [Bun & Hono.js](https://github.com/Lu-weiting/tsc-otel-instrumentation-examples/tree/main/honojs-bun-example) | A comprehensive example showcasing how to integrate Hono.js + Bun runtime projects with **@waitingliou/tsc-otel-instrumentation**, and demo a real-world tracing sceanario with [Grafana Cloud](https://grafana.com/products/cloud/).|
 
 
 ## Debugging and Verification
