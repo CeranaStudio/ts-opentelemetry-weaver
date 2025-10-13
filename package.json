@@ -1,6 +1,6 @@
 {
     "name": "@waitingliou/tsc-otel-instrumentation",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "description": "Zero-touch business-logic tracing and OpenTelemetry automatic instrumentation for TypeScript via compile-time AST weaving",
     "type": "module",
     "main": "dist/index.js",
