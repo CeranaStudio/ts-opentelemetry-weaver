@@ -4,7 +4,7 @@
 [![Build Status](https://github.com/CeranaStudio/tsc-opentelemetry-instrumentation/actions/workflows/ci.yml/badge.svg)](https://github.com/CeranaStudio/tsc-opentelemetry-instrumentation/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-Compatible-brightgreen.svg)](https://opentelemetry.io/)
-[![npm version](https://badge.fury.io/js/%40waitingliou%2Fts-otel-weaver.svg)](https://www.npmjs.com/package/@waitingliou/ts-otel-weaver)
+[![npm version](https://badge.fury.io/js/%40waitingliou%2Ftsc-otel-instrumentation.svg)](https://www.npmjs.com/package/@waitingliou/tsc-otel-instrumentation)
 
 An automatic instrumentation tool, complimentary to [OpenTelemetry](https://opentelemetry.io/) to enable tracing in your business logic without messing up your codebase.
 
